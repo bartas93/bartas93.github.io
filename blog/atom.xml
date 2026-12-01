@@ -2,11 +2,74 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://bartas93.github.io/blog</id>
     <title>Bartosz Jabłoński - IT Blog and Travel Blog</title>
-    <updated>2024-05-16T00:00:00.000Z</updated>
+    <updated>2026-12-01T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://bartas93.github.io/blog"/>
     <subtitle>Bartosz Jabłoński - IT Blog and Travel Blog</subtitle>
     <icon>https://bartas93.github.io/images/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[MagicznyAmulet.pl — how I built a store for a pendant that opens memories]]></title>
+        <id>https://bartas93.github.io/blog/magicznyamulet/</id>
+        <link href="https://bartas93.github.io/blog/magicznyamulet/"/>
+        <updated>2026-12-01T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A pendant with a hidden NFC tag and a private page of photos, videos, voice notes and a travel map. What I built for MagicznyAmulet.pl and how I work with AI agents.]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorWithStickyNavbar_LWe7" id="in-short">In short<a href="#in-short" class="hash-link" aria-label="Direct link to In short" title="Direct link to In short">​</a></h2>
+<p><strong>MagicznyAmulet.pl</strong> is my own store, run together with Anna. We sell a pendant with a hidden NFC tag. The person who receives it taps it with their phone and opens a private page: photos, videos, voice notes, a counter of days together, a travel map. No app, no login.</p>
+<p>I built everything behind it myself: the store, landing pages, apps, backend and automations, much of it together with AI agents. Below is what the pieces are and how they fit together. The store itself is in Polish.</p>
+<p class="ma-cta"><a class="button button--primary button--lg" href="https://magicznyamulet.pl/?utm_source=portfolio&utm_medium=referral&utm_campaign=bartas93_blog_post" target="_blank" rel="noopener">Visit MagicznyAmulet.pl</a><span>opens in a new tab</span></p>
+<figure class="ma-pair">
+<div class="ma-pair__desk"><img src="/blog/magicznyamulet/img/sklep-desktop.webp" alt="MagicznyAmulet.pl home page on desktop" loading="lazy" width="1200" height="750"></div>
+<div class="ma-pair__mob"><img src="/blog/magicznyamulet/img/sklep-mobile.webp" alt="MagicznyAmulet.pl home page on mobile" loading="lazy" width="480" height="1038"></div>
+<figcaption>Store home page — desktop and mobile.</figcaption>
+</figure>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="product">The product<a href="#product" class="hash-link" aria-label="Direct link to The product" title="Direct link to The product">​</a></h2>
+<ul><li>A stainless-steel pendant: silver or gold plated on a chain, or black on a leather cord. 149 PLN with free delivery.</li><li>After the purchase the buyer gets a link to the configurator. Photos can be added later; the parcel ships within 24 hours of payment.</li><li>A page holds up to 100 photos and shows a different 15 every time it opens.</li><li>The space works for 48 months from activation. The phone only needs NFC and internet.</li></ul>
+<p>The demos explain it best: <a href="https://app.magicznyamulet.pl/demo-love" target="_blank" rel="noopener">demo-love</a> and <a href="https://app.magicznyamulet.pl/demo-travel" target="_blank" rel="noopener">demo-travel</a>. They contain sample content only.</p>
+<figure class="ma-phones"><img src="/blog/magicznyamulet/img/demo-love-intro-mobile.webp" alt="Welcome screen of the demo space" loading="lazy" width="480" height="1038"><img src="/blog/magicznyamulet/img/demo-love-mobile.webp" alt="Cover of the demo space" loading="lazy" width="480" height="1038"><img src="/blog/magicznyamulet/img/demo-love-licznik-mobile.webp" alt="Days-together counter in the demo space" loading="lazy" width="480" height="1038"><figcaption>demo-love space: the screen after tapping the pendant, the cover and the days-together counter.</figcaption></figure>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="what-i-built">What I built<a href="#what-i-built" class="hash-link" aria-label="Direct link to What I built" title="Direct link to What I built">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="store-and-landing-pages">Store and landing pages<a href="#store-and-landing-pages" class="hash-link" aria-label="Direct link to Store and landing pages" title="Direct link to Store and landing pages">​</a></h3>
+<p>Cart, checkout and payments run on WooCommerce (WordPress). In front of it sits a light Astro layer on Cloudflare Pages: the home page, occasion landing pages and product pages. A Cloudflare Worker routes traffic: selected paths go to Astro, everything else to WordPress.</p>
+<p>I picked Astro because it ships no JavaScript by default, which makes it easier to keep pages fast on phones, where most buyers come from.</p>
+<figure class="ma-pair">
+<div class="ma-pair__desk"><img src="/blog/magicznyamulet/img/landing-prezent-dla-dziewczyny-desktop.webp" alt="Gift-for-girlfriend landing page on desktop" loading="lazy" width="1200" height="750"></div>
+<div class="ma-pair__mob"><img src="/blog/magicznyamulet/img/landing-prezent-dla-dziewczyny-mobile.webp" alt="Gift-for-girlfriend landing page on mobile" loading="lazy" width="480" height="1038"></div>
+<figcaption>The /prezent-dla-dziewczyny landing page.</figcaption>
+</figure>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="the-space">The space — what the recipient sees<a href="#the-space" class="hash-link" aria-label="Direct link to The space — what the recipient sees" title="Direct link to The space — what the recipient sees">​</a></h3>
+<p>A React + Vite app. It opens with a “tap the amulet” screen, followed by a story made of sections: photos and videos, voice notes, messages, a day counter and anniversaries. The travel version adds a Travel story: routes on a map (Leaflet) and events with a date and place, each with up to 20 photos, videos or recordings.</p>
+<figure class="ma-pair">
+<div class="ma-pair__desk"><img src="/blog/magicznyamulet/img/demo-travel-historia-desktop.webp" alt="Travel story in the demo-travel space on desktop" loading="lazy" width="1200" height="750"></div>
+<div class="ma-pair__mob"><img src="/blog/magicznyamulet/img/demo-travel-historia-mobile.webp" alt="Travel story in the demo-travel space on mobile" loading="lazy" width="480" height="1038"></div>
+<figcaption>Travel story in demo-travel: the route on a map and the following days of the trip.</figcaption>
+</figure>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="configurator">Configurator<a href="#configurator" class="hash-link" aria-label="Direct link to Configurator" title="Direct link to Configurator">​</a></h3>
+<p>Next.js on Cloudflare. The buyer picks the type of space, orders the sections, uploads photos and writes texts with a live preview next to it. The space can be shown in Polish, English or Ukrainian.</p>
+<figure class="ma-pair">
+<div class="ma-pair__desk"><img src="/blog/magicznyamulet/img/konfigurator-desktop.webp" alt="Space configurator on desktop" loading="lazy" width="1200" height="750"></div>
+<div class="ma-pair__mob"><img src="/blog/magicznyamulet/img/konfigurator-mobile.webp" alt="Space configurator on mobile" loading="lazy" width="480" height="1038"></div>
+<figcaption>Configurator running locally on test data. The real link only works with a token from an order.</figcaption>
+</figure>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="zgrani">Zgrani — a game that turns into a film<a href="#zgrani" class="hash-link" aria-label="Direct link to Zgrani — a game that turns into a film" title="Direct link to Zgrani — a game that turns into a film">​</a></h3>
+<p>A browser game for two people: a couple, friends, siblings, a parent and child. Both answer questions, cameras record the reactions and GitLab CI edits it into a film. Each person decides separately what may be done with the video. The finished film can be added to the amulet's space.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="backend">Backend and automations<a href="#backend" class="hash-link" aria-label="Direct link to Backend and automations" title="Direct link to Backend and automations">​</a></h3>
+<ul><li><strong>Supabase</strong>: Postgres and Deno edge functions. Once an order is paid, a WooCommerce webhook creates the space and the configurator token.</li><li><strong>Emails</strong> with links go through a retry queue, so a short outage does not lose them.</li><li><strong>Photo moderation</strong> with Gemini, files in Cloudflare R2.</li><li><strong>Admin panel</strong>: I assign the NFC tag to a space and track shipping. Tags are written with an Android phone.</li><li><strong>Stock and orders</strong> sync through Base.com; invoices are issued automatically.</li></ul>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="telemetry">Telemetry and measurement<a href="#telemetry" class="hash-link" aria-label="Direct link to Telemetry and measurement" title="Direct link to Telemetry and measurement">​</a></h3>
+<p>The apps record errors from customers' browsers. Before anything is stored, the text is scrubbed twice of emails, tokens and identifiers. If something broke, I get a digest email every two hours. Traffic and sales are measured with GTM, GA4 with Consent Mode v2, PostHog and Microsoft Clarity.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="ai-agents">Working with AI agents<a href="#ai-agents" class="hash-link" aria-label="Direct link to Working with AI agents" title="Direct link to Working with AI agents">​</a></h2>
+<p>Most of the code is written in pairs with Claude Code and Codex. After a few months these rules stuck:</p>
+<ul><li><strong>Shared skills for both agents.</strong> Base, Google Ads, Supabase, Search Console, video publishing. The agent follows a written procedure instead of guessing how an API works.</li><li><strong>A knowledge base in Obsidian.</strong> Product, architecture, decisions and known traps. The agent reads it before work and leaves a note afterwards.</li><li><strong>A separate git worktree per task</strong>, local commits only. Pushing and deploying to production is always my call.</li><li><strong>The agent checks its own work</strong> in a browser (Playwright) and runs a weekly store review on data from GA4, ads and logs.</li></ul>
+<p>This post was made the same way: an agent gathered the facts from my knowledge base, took the screenshots with Playwright and assembled the page; I read it and edited it.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="stack">Stack at a glance<a href="#stack" class="hash-link" aria-label="Direct link to Stack at a glance" title="Direct link to Stack at a glance">​</a></h2>
+<ul><li>Store: WordPress, WooCommerce, Divi</li><li>Landing pages: Astro, Tailwind, Cloudflare Pages and Workers</li><li>Apps: React + Vite (space, admin panel, Zgrani game), Next.js (configurator)</li><li>Backend: Supabase (Postgres, Edge Functions), Cloudflare R2, GitLab CI</li><li>Operations: Base.com, Fakturownia, Brevo</li><li>Measurement: GTM, GA4, PostHog, Microsoft Clarity</li></ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="see-it">See it live<a href="#see-it" class="hash-link" aria-label="Direct link to See it live" title="Direct link to See it live">​</a></h2>
+<p>Demo spaces: <a href="https://app.magicznyamulet.pl/demo-love" target="_blank" rel="noopener">demo-love</a> and <a href="https://app.magicznyamulet.pl/demo-travel" target="_blank" rel="noopener">demo-travel</a>. Looking for a gift? Have a look at the store.</p>
+<p class="ma-cta"><a class="button button--primary button--lg" href="https://magicznyamulet.pl/?utm_source=portfolio&utm_medium=referral&utm_campaign=bartas93_blog_post" target="_blank" rel="noopener">Go to MagicznyAmulet.pl</a><span>149 PLN, free delivery, ships within 24 h</span></p>]]></content>
+        <author>
+            <name>Bartek Jabłoński</name>
+            <uri>https://bartas93.github.io</uri>
+        </author>
+        <category label="projects" term="projects"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Checking memory alocation of Objects - JOL library (Java Object Layout)]]></title>
         <id>https://bartas93.github.io/blog/jvm-memory-allocation-of-objects</id>
